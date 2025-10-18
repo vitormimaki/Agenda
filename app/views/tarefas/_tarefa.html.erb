@@ -1,0 +1,31 @@
+<div id="<%= dom_id tarefa %>" style="flex-direction: column; display: flex; justify-content: center; align-items: flex-start; margin-left: 10%">
+  <p>
+    <strong>Título:</strong>
+    <%= tarefa.title %>
+  </p>
+
+  <p>
+    <strong>Descrição:</strong>
+    <%= tarefa.description %>
+  </p>
+
+  <p>
+    <strong>Data de Início:</strong>
+    <%= tarefa.dateStart %>
+  </p>
+
+  <p>
+    <strong>Data Final:</strong>
+    <%= tarefa.dateEnd %>
+  </p>
+
+  <p>
+    <strong>Realizada:</strong>
+    <% if tarefa.finished%>
+      Sim
+    <% else %>
+      Não
+    <% end %>
+  </p>
+
+</div>

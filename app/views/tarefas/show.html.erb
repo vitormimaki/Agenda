@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<div style="flex-direction: column; border: 1px solid black; border-radius: 15%; width: 15%; justify-content: center; align-items: center">
+  <%= render @tarefa %>
+</div>
+
+<div>
+  <%= link_to "Editar", edit_tarefa_path(@tarefa) %> |
+  <%= link_to "Voltar", tarefas_path %>
+
+  <%= button_to "Excluir", @tarefa, method: :delete %>
+</div>
