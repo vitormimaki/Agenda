@@ -1,18 +1,22 @@
-<p style="color: green"><%= notice %></p>
-
-<h1>Tarefas</h1>
-
-<div id="tarefas" style="display: flex; flex-wrap: wrap; justify-content: space-around">
-  <% @tarefas.each do |tarefa| %>
-    <div style="flex-direction: column; border: 1px solid black; border-radius: 15%; width: 15%; justify-content: center; align-items: center; margin-top: 20px">
-      <%= render tarefa %>
-      <p style="text-align: center; margin-top: 10px">
-        <%= link_to "Visualizar Tarefa", tarefa %>
-      </p>
-    </div>
+<div class="container">
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
   <% end %>
-</div>
 
-<p style="flex-direction: column; display: flex; align-items: center">
-  <%= link_to "Nova Tarefa", new_tarefa_path %>
-</p>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Tarefas</h1>
+    <%= link_to "Nova Tarefa", new_tarefa_path, class: 'btn' %>
+  </div>
+
+
+  <div id="tarefas">
+    <% @tarefas.each do |tarefa| %>
+      <div>
+        <%= render tarefa %>
+        <div class="tarefa-actions">
+            <%= link_to "Ver Detalhes", tarefa, class: 'btn btn-secondary' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

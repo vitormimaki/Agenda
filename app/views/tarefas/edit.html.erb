@@ -1,10 +1,12 @@
-<h1>Editar tarefa</h1>
+<div class="container">
+  <h1>Editar Tarefa</h1>
 
-<%= render "form", tarefa: @tarefa %>
+  <%= render "form", tarefa: @tarefa %>
 
-<br>
+  <br>
 
-<div>
-  <%= link_to "Exibir", @tarefa %> |
-  <%= link_to "Voltar", tarefas_path %>
+  <div>
+    <%= link_to "Exibir", @tarefa, class: 'btn btn-secondary' %> |
+    <%= link_to "Voltar", tarefas_path, class: 'btn btn-secondary' %>
+  </div>
 </div>

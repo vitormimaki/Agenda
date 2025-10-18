@@ -1,6 +1,6 @@
 <%= form_with(model: tarefa) do |form| %>
   <% if tarefa.errors.any? %>
-    <div style="color: red">
+    <div class="error-messages">
       <h2><%= pluralize(tarefa.errors.count, "Erro") %>: Esta Tarefa Não Pôde ser Salva</h2>
 
       <ul>
@@ -11,32 +11,32 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :'Título da Tarefa', style: "display: block" %>
+  <div class="form-group">
+    <%= form.label :'Título da Tarefa' %>
     <%= form.text_field :title %>
   </div>
 
-  <div>
-    <%= form.label :'Descrição da Tarefa', style: "display: block" %>
-    <%= form.text_area :description %>
+  <div class="form-group">
+    <%= form.label :'Descrição da Tarefa' %>
+    <%= form.text_area :description, rows: 4 %>
   </div>
 
-  <div>
-    <%= form.label :'Data de Início', style: "display: block" %>
+  <div class="form-group">
+    <%= form.label :'Data de Início' %>
     <%= form.date_field :dateStart %>
   </div>
 
-  <div>
-    <%= form.label :'Data Final', style: "display: block" %>
+  <div class="form-group">
+    <%= form.label :'Data Final' %>
     <%= form.date_field :dateEnd %>
   </div>
 
-  <div>
-    <%= form.label :'Realizada', style: "display: block" %>
+  <div class="form-group">
     <%= form.check_box :finished %>
+    <%= form.label :finished, 'Realizada' %>
   </div>
 
-  <div>
-    <%= form.submit :'Enviar'%>
+  <div class="form-actions">
+    <%= form.submit 'Salvar Tarefa', class: 'btn' %>
   </div>
 <% end %>

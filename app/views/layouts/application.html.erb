@@ -7,10 +7,17 @@
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <% if controller_name == 'tarefas' && action_name == 'index' %>
+        <%= yield %>
+    <% else %>
+        <div class="container">
+            <%= yield %>
+        </div>
+    <% end %>
   </body>
 </html>
